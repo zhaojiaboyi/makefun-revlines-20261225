@@ -1,0 +1,8 @@
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+const input = process.env.MAKEFUN_INPUT_DIR || '/input';
+const output = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+const name = readdirSync(input)[0];
+const lines = readFileSync(input + '/' + name, 'utf8').split('\n');
+if (lines.at(-1) === '') lines.pop();
+const text = lines.map((line) => [...line].reverse().join('')).join('\n');
+writeFileSync(output + '/' + name.replace(/\.in$/, '.out'), lines.length ? text + '\n' : '');
